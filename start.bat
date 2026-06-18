@@ -10,11 +10,11 @@ echo.
 set SETUP_REQUIRED=0
 
 if not exist ".venv" (
-    echo [INFO] Python virtual environment (.venv) is missing.
+    echo [INFO] Python virtual environment .venv is missing.
     set SETUP_REQUIRED=1
 )
 if not exist "backend\.env" (
-    echo [INFO] Backend configuration (.env) is missing.
+    echo [INFO] Backend configuration .env is missing.
     set SETUP_REQUIRED=1
 )
 if not exist "frontend\node_modules" (
@@ -29,7 +29,7 @@ if !SETUP_REQUIRED! equ 1 (
     if /i "!RUN_SETUP!"=="Y" (
         echo Running setup.bat...
         call setup.bat
-        :: If setup failed, do not proceed
+        rem If setup failed, do not proceed
         if !errorlevel! neq 0 (
             echo Setup failed. Cannot start the application.
             pause
