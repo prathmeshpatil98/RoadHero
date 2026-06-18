@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #020204;
+  --bg-soft: #07070a;
+  --bg-card: rgba(8, 9, 13, 0.6);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --glass-bg: rgba(6, 7, 10, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-highlight: rgba(255, 255, 255, 0.02);
+  
+  /* Brand colors */
+  --brand-primary: #ff9f0a; /* Cyber Gold */
+  --brand-success: #05ffb0; /* Mint Green */
+  --brand-info: #00f2fe;    /* High-tech Cyan */
+  --brand-critical: #ff375f; /* Crimson Alert */
+}
+
+html.light {
+  --bg-main: #f8fafc;
+  --bg-soft: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(15, 23, 42, 0.06);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(15, 23, 42, 0.06);
+  --glass-highlight: rgba(15, 23, 42, 0.01);
+  
+  --brand-primary: #d97706; /* Darker Gold for visibility */
+  --brand-success: #059669;
+  --brand-info: #0284c7;
+  --brand-critical: #dc2626;
+}
+
+@theme {
+  --color-background: var(--bg-main);
+  --color-background-soft: var(--bg-soft);
+  --color-background-card: var(--bg-card);
+  --color-background-border: var(--border-color);
+  
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-success: var(--brand-success);
+  --color-brand-info: var(--brand-info);
+  --color-brand-critical: var(--brand-critical);
+
+  --color-brand: var(--brand-primary);
+
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+
+  --shadow-glass-sm: 0 2px 8px 0 rgba(0, 0, 0, 0.1);
+  --shadow-glass-md: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  --shadow-brand-glow: 0 0 15px 0 rgba(255, 159, 10, 0.15);
+  --shadow-success-glow: 0 0 15px 0 rgba(5, 255, 176, 0.15);
+
+  --font-sans: "Plus Jakarta Sans", "Inter", "system-ui", "sans-serif";
+  --font-mono: "JetBrains Mono", "SF Mono", "monospace";
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply font-sans antialiased overflow-x-hidden;
+    /* Grid background */
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(255, 159, 10, 0.01) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(5, 255, 176, 0.01) 0px, transparent 50%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    position: relative;
+  }
+
+  html.light body {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.02) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(5, 150, 105, 0.02) 0px, transparent 50%),
+      linear-gradient(to right, rgba(15, 23, 42, 0.01) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.01) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
+
+  /* Smooth transitions for theme switches */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow, backdrop-filter, transform;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 250ms;
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-main);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Background glowing blur elements */
+.glow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-sphere {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Glassmorphism Styles Redefined */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 159, 10, 0.25);
+  box-shadow: 0 15px 45px -8px rgba(255, 159, 10, 0.08), 0 0 0 1px rgba(255, 159, 10, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-family: inherit;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 159, 10, 0.35);
+  box-shadow: 0 0 20px 0 rgba(255, 159, 10, 0.05);
+  outline: none;
+}
+
+/* Monospace telemetry style */
+.telemetry-num {
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+/* Pulsing Status Breathing lights */
+.pulse-glow-brand {
+  animation: pulse-glow-brand-kf 2s infinite ease-in-out;
+}
+.pulse-glow-success {
+  animation: pulse-glow-success-kf 2s infinite ease-in-out;
+}
+.pulse-glow-critical {
+  animation: pulse-glow-critical-kf 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-glow-brand-kf {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255, 159, 10, 0.4);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(255, 159, 10, 0.8);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow-success-kf {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(5, 255, 176, 0.4);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(5, 255, 176, 0.8);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow-critical-kf {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255, 55, 95, 0.4);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(255, 55, 95, 0.8);
+    opacity: 1;
+  }
+}
+
+/* Leaflet Map overrides for dark/light themes */
+.leaflet-container {
+  background: var(--bg-main) !important;
+  font-family: inherit !important;
+}
+
+.leaflet-bar {
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: none !important;
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.leaflet-bar a {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  transition: all 0.2s ease;
+}
+
+.leaflet-bar a:hover {
+  background: var(--glass-highlight) !important;
+  color: #fff !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-main) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+  top: 8px !important;
+  right: 8px !important;
+}
+
+/* Light Mode Overrides with compiled utility classes */
+html.light {
+  ::-webkit-scrollbar-track {
+    background: #f8fafc;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  
+  .text-white {
+    color: #0f172a !important;
+  }
+  .text-zinc-100 {
+    color: #1e293b !important;
+  }
+  .text-zinc-200 {
+    color: #334155 !important;
+  }
+  .text-zinc-300 {
+    color: #475569 !important;
+  }
+  .text-zinc-400 {
+    color: #64748b !important;
+  }
+  .text-zinc-500 {
+    color: #94a3b8 !important;
+  }
+  
+  .bg-zinc-950 {
+    background-color: #ffffff !important;
+  }
+  .bg-zinc-900 {
+    background-color: #f1f5f9 !important;
+  }
+  .bg-zinc-850 {
+    background-color: #e2e8f0 !important;
+  }
+  .bg-zinc-800 {
+    background-color: #e2e8f0 !important;
+  }
+
+  /* Tailwind CSS opacity utility overrides for light mode */
+  .bg-zinc-955 {
+    background-color: #ffffff !important;
+  }
+  .bg-zinc-955\/80 {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+  }
+  .bg-zinc-950\/80 {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+  }
+  .bg-zinc-950\/40 {
+    background-color: rgba(241, 245, 249, 0.5) !important;
+  }
+  .bg-zinc-900\/60 {
+    background-color: rgba(241, 245, 249, 0.7) !important;
+  }
+  .bg-zinc-900\/40 {
+    background-color: rgba(241, 245, 249, 0.4) !important;
+  }
+  
+  .border-white\/5 {
+    border-color: rgba(15, 23, 42, 0.06) !important;
+  }
+  .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.1) !important;
+  }
+  
+  .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    box-shadow: 0 15px 40px -10px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .glass-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    box-shadow: 0 5px 20px -2px rgba(15, 23, 42, 0.03) !important;
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(217, 119, 6, 0.3) !important;
+    box-shadow: 0 12px 25px -5px rgba(217, 119, 6, 0.08) !important;
+  }
+
+  .glass-input {
+    background: rgba(15, 23, 42, 0.02) !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+  }
+
+  .glass-input:focus {
+    background: #ffffff !important;
+    border-color: rgba(217, 119, 6, 0.4) !important;
+    box-shadow: 0 0 10px 0 rgba(217, 119, 6, 0.04) !important;
+  }
+
+  .recharts-default-tooltip {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  }
+  .recharts-default-tooltip .recharts-tooltip-item {
+    color: #0f172a !important;
+  }
+  .recharts-default-tooltip .recharts-tooltip-label {
+    color: #64748b !important;
+  }
+}
